@@ -1,7 +1,7 @@
 from datetime import datetime
 from flask import Flask, render_template, request, jsonify, session, redirect, url_for
 
-app = Flask(__name__)
+app = Flask(__name__) 
 app.secret_key = "chave-secreta-super-segura"
 
 USUARIO_SALDO = 39.40
