@@ -6,7 +6,7 @@ app.secret_key = "chave-secreta-super-segura"
 
 USUARIO_SALDO = 39.40
 
-
+#teste
 # -----------------------------
 # USUÁRIOS CADASTRADOS (SIMULADO)
 # -----------------------------
