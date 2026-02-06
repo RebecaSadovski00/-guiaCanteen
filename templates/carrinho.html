@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Carrinho Águia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .selected-method { border-color: #136dec; background-color: #f0f7ff; }
+        .unselected-method { border-color: #e5e7eb; }
+    </style>
+</head>
+<body class="bg-[#f6f7f8] text-[#111418] min-h-screen flex flex-col pb-24">
+
+    <header class="bg-white p-4 border-b flex items-center justify-between sticky top-0 z-10">
+        <span onclick="window.location.href='/'"
+      class="material-symbols-outlined cursor-pointer text-[#242480] hover:opacity-70 transition">
+    arrow_back_ios
+</span>
+
+        <h2 class="text-lg font-bold flex-1 text-center pr-6">Meu Carrinho</h2>
+    </header>
+
+    <main class="p-4 space-y-6">
+        
+        <h3 class="font-bold text-lg">Resumo do Pedido</h3>
+
+            <div id="lista-carrinho" class="space-y-2">
+                <!-- ITENS DO CARRINHO SERÃO INSERIDOS VIA JS -->
+            </div>
+
+            </div>
+        </div>
+
+        <div>
+            <h3 class="font-bold text-lg mb-4">Forma de Pagamento</h3>
+            <div class="space-y-3">
+                
+                <div onclick="selectPayment('cracha')" id="opt-cracha" class="payment-option selected-method border-2 rounded-xl p-4 flex items-center justify-between cursor-pointer bg-white">
+                    <div class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-[#136dec]">badge</span>
+                        <div>
+                            <p class="font-bold">Crachá Empresa</p>
+                            <p class="text-xs text-blue-600">Saldo atual: R$ {{ "%.2f"|format(saldo) }}</p>
+                        </div>
+                    </div>
+                    <div class="size-5 rounded-full border-2 border-[#136dec] flex items-center justify-center">
+                        <div class="size-2.5 bg-[#136dec] rounded-full"></div>
+                    </div>
+                </div>
+
+                <div onclick="selectPayment('cartao')" id="opt-cartao" class="payment-option unselected-method border rounded-xl p-4 flex items-center justify-between cursor-pointer bg-white">
+                    <div class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-gray-500">credit_card</span>
+                        <p class="font-medium">Cartão de Crédito</p>
+                    </div>
+                    <div class="size-5 rounded-full border-2 border-gray-300"></div>
+                </div>
+
+                <div onclick="selectPayment('pix')" id="opt-pix" class="payment-option unselected-method border rounded-xl p-4 flex items-center justify-between cursor-pointer bg-white">
+                    <div class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-gray-500">qr_code_2</span>
+                        <p class="font-medium">Pix</p>
+                    </div>
+                    <div class="size-5 rounded-full border-2 border-gray-300"></div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="flex justify-between items-center pt-4 border-t">
+            <span class="text-xl font-bold">Total</span>
+            <span id="total-pedido" class="text-xl font-bold text-[#136dec]">R$ 0,00</span>
+
+        </div>
+
+    </main>
+
+    <footer class="fixed bottom-0 w-full bg-white p-4 border-t">
+        <button onclick="abrirModal()" class="w-full bg-[#136dec] text-white font-bold py-4 rounded-xl hover:bg-blue-700 transition">
+            Confirmar Pedido
+        </button>
+    </footer>
+
+    <div id="modal-confirm" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-2xl p-6 w-full max-w-sm animate-bounce-in">
+            <h3 class="text-lg font-bold text-center mb-2">Finalizar Pagamento?</h3>
+            <p class="text-center text-gray-600 mb-6">Valor: R$ 38,00 via <span id="lbl-metodo" class="font-bold">Crachá</span></p>
+            <div class="flex gap-3">
+                <button onclick="fecharModal()" class="flex-1 py-3 bg-gray-200 rounded-xl font-bold">Cancelar</button>
+                <button onclick="processarPagamentoReal()" class="flex-1 py-3 bg-[#136dec] text-white rounded-xl font-bold">Pagar</button>
+            </div>
+        </div>
+    </div>
+    
+
+    <script>
+
+        
+        let metodoAtual = 'cracha';
+
+        function selectPayment(metodo) {
+            metodoAtual = metodo;
+            
+            // Reseta estilos
+            document.querySelectorAll('.payment-option').forEach(el => {
+                el.classList.remove('selected-method', 'border-2', 'border-[#136dec]');
+                el.classList.add('unselected-method', 'border-gray-300');
+                // Remove a bolinha azul (simulada)
+                const bola = el.querySelector('.size-5');
+                bola.innerHTML = '';
+                bola.classList.remove('border-[#136dec]');
+                bola.classList.add('border-gray-300');
+            });
+
+            // Aplica estilo no selecionado
+            const selecionado = document.getElementById('opt-' + metodo);
+            selecionado.classList.remove('unselected-method', 'border-gray-300');
+            selecionado.classList.add('selected-method', 'border-2', 'border-[#136dec]'); // Borda azul
+            
+            // Adiciona a bolinha azul
+            const bolaSel = selecionado.querySelector('.size-5');
+            bolaSel.classList.remove('border-gray-300');
+            bolaSel.classList.add('border-[#136dec]');
+            bolaSel.innerHTML = '<div class="size-2.5 bg-[#136dec] rounded-full"></div>';
+        }
+
+        function abrirModal() {
+            const nomes = {'cracha': 'Crachá', 'cartao': 'Cartão', 'pix': 'Pix'};
+            document.getElementById('lbl-metodo').innerText = nomes[metodoAtual];
+            document.getElementById('modal-confirm').classList.remove('hidden');
+        }
+
+        function fecharModal() {
+            document.getElementById('modal-confirm').classList.add('hidden');
+        }
+
+        async function processarPagamentoReal() {
+    fecharModal();
+
+    const carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+
+    const valorTotal = carrinho.reduce((acc, item) => acc + item.preco * item.qtd, 0);
+    const itens = carrinho.map(item => item.nome);
+
+    const dadosPagamento = {
+        metodo: metodoAtual,
+        valor: valorTotal,
+        itens: itens
+    };
+
+    try {
+        const response = await fetch('/api/pagar', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(dadosPagamento)
+        });
+
+        const data = await response.json();
+
+        if (data.status === "aprovado") {
+            alert(data.recomendacao_ia);
+
+            localStorage.removeItem("carrinho");
+            window.location.href = "/sucesso";
+        }
+        else if (data.status === "pix_gerado") {
+            alert("Pix gerado: " + data.pix_code);
+
+            localStorage.removeItem("carrinho");
+            window.location.href = "/sucesso";
+        }
+        else if (data.status === "saldo_insuficiente") {
+            alert("Saldo insuficiente. Seu saldo atual é R$ " + data.saldo_atual.toFixed(2));
+        }
+        else {
+            alert("Erro: " + data.status);
+        }
+
+    } catch (error) {
+        console.error(error);
+        alert("Erro ao conectar com o Python. Veja o terminal para detalhes.");
+    }
+}
+
+                    
+        document.getElementById("btn-pagar").addEventListener("click", async () => {
+
+        const carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+
+        const valorTotal = carrinho.reduce((acc, item) => acc + item.preco * item.qtd, 0);
+        const itens = carrinho.map(item => item.nome);
+
+        const response = await fetch("/api/pagar", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                metodo: metodoAtual,
+                valor: valorTotal,
+                itens: itens
+            })
+        });
+
+        const data = await response.json();
+
+        if (data.status === "aprovado") {
+            alert(data.recomendacao_ia);
+
+            // limpa carrinho depois de pagar
+            localStorage.removeItem("carrinho");
+
+            window.location.href = "/sucesso";
+        } 
+        else if (data.status === "pix_gerado") {
+            alert("Pix gerado: " + data.pix_code);
+
+            localStorage.removeItem("carrinho");
+            window.location.href = "/sucesso";
+        }
+        else if (data.status === "saldo_insuficiente") {
+            alert("Saldo insuficiente. Seu saldo atual é R$ " + data.saldo_atual.toFixed(2));
+        }
+        else {
+            alert("Erro: " + data.status);
+        }
+        });
+
+    </script>
+    <script src="{{ url_for('static', filename='carrinho_pagina.js') }}"></script>
+
+
+</body>
+</html>

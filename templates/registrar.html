@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrar - Águia Canteen</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-slate-900 flex items-center justify-center min-h-screen">
+
+    <div class="bg-white rounded-2xl shadow-lg p-8 w-full max-w-md">
+        <h1 class="text-2xl font-extrabold text-center text-slate-900 mb-6">
+            Águia Canteen
+        </h1>
+
+        <h2 class="text-lg font-bold text-center text-slate-700 mb-4">
+            Criar Conta
+        </h2>
+
+        {% if erro %}
+        <div class="bg-red-100 text-red-700 px-4 py-2 rounded-lg text-sm mb-4">
+            {{ erro }}
+        </div>
+        {% endif %}
+
+        <form method="POST" class="space-y-4">
+            <div>
+                <label class="block text-sm font-semibold text-slate-700">Usuário</label>
+                <input type="text" name="usuario" required
+                    class="w-full mt-1 p-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-orange-400 outline-none">
+            </div>
+
+            <div>
+                <label class="block text-sm font-semibold text-slate-700">Senha</label>
+                <input type="password" name="senha" required
+                    class="w-full mt-1 p-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-orange-400 outline-none">
+            </div>
+
+            <button type="submit"
+                class="w-full bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 rounded-xl transition">
+                Registrar
+            </button>
+        </form>
+
+        <p class="text-center text-sm text-slate-600 mt-4">
+            Já tem conta?
+            <a href="/login" class="text-orange-600 font-bold hover:underline">
+                Voltar para Login
+            </a>
+        </p>
+    </div>
+
+</body>
+</html>

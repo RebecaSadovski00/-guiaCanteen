@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Pedido Confirmado</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+</head>
+<body class="bg-[#f6f7f8] font-sans text-[#111418] min-h-screen flex flex-col items-center justify-center p-4">
+
+    <div class="bg-white p-8 rounded-2xl shadow-lg max-w-sm w-full text-center">
+        <div class="size-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+            <span class="material-symbols-outlined text-green-600 text-5xl">check_circle</span>
+        </div>
+
+        <h1 class="text-2xl font-bold mb-2">Pedido Confirmado!</h1>
+        <p class="text-gray-500 mb-8">A cozinha já recebeu seu pedido.</p>
+
+        <div class="bg-gray-50 rounded-xl p-4 border border-gray-100 text-left space-y-3">
+            <div class="flex justify-between text-sm">
+                <span class="text-gray-500">Total Pago</span>
+                <span class="font-bold">R$ 38,00</span>
+            </div>
+            
+            <div class="h-px bg-gray-200"></div> <div class="flex justify-between items-center">
+                <span class="text-gray-500 text-sm">Novo Saldo Crachá</span>
+                <span class="font-bold text-[#136dec] text-lg">R$ {{ "%.2f"|format(saldo) }}</span>
+            </div>
+        </div>
+
+        <a href="/" class="block mt-8 w-full bg-[#136dec] text-white font-bold py-4 rounded-xl shadow-md hover:bg-blue-600 transition">
+            Fazer Novo Pedido
+        </a>
+    </div>
+
+</body>
+</html>
